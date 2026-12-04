@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyQuest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h1>StudyQuest</h1>
+            <p>Your journey to academic greatness starts here.</p>
+
+            <input
+                type="text"
+                id="usernameInput"
+                placeholder="Enter username"
+                autocomplete="username"
+            >
+
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Enter password"
+                autocomplete="current-password"
+            >
+
+            <button id="loginButton">Log In</button>
+            <button id="signupButton">Create Account</button>
+
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <header>
+        <h1>⚔ STUDYQUEST</h1>
+        <p>Your academic adventure starts here.</p>
+        <button id="logoutButton">Log Out</button>
+        <div id="userBadge" class="user-badge"></div>
+    </header>
+
+    
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">⚔</span>
+            <span>STUDYQUEST</span>
+        </div>
+
+        <p class="sidebar-label">MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#assignments" class="nav-link">
+                <span>☷</span> Assignments
+            </a>
+
+            <a href="#calendar" class="nav-link">
+                <span>▦</span> Calendar
+            </a>
+
+            <a href="#grades" class="nav-link">
+                <span>▤</span> Grades
+            </a>
+
+            <a href="#achievements" class="nav-link">
+                <span>🏆</span> Achievements
+            </a>
+
+            <a href="timer.html" class="nav-link">
+                <span>◷</span> Focus Room
+            </a>
+        </nav>
+
+        
+        <div class="sidebar-bottom">
+            <a href="#settings" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                Ready to level up?
+            </div>
+        </div>
+
+    </aside>
+
+
+
+<main class="app-layout">
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page-view" id="page-dashboard">
+
+        <div class="welcome-banner">
+            <div class="welcome-content">
+                <span class="welcome-tag">YOUR ACADEMIC ADVENTURE</span>
+                <h1>Ready to level up? ⚔</h1>
+                <p>Every study session brings you closer to your goals.</p>
+                <a href="timer.html" class="welcome-button">
+                    Start Studying →
+                </a>
+            </div>
+            <div class="welcome-decoration">⚔</div>
+        </div>
+
+        <h2 class="page-title">Welcome to StudyQuest ⚔</h2>
+        <p class="page-subtitle">Your academic adventure starts here.</p>
+
+        <section class="stats" id="dashboard">
+            <div class="card stat">
+                <h3>LEVEL</h3>
+                <p id="level">1</p>
+            </div>
+            <div class="card stat">
+                <h3>TOTAL XP</h3>
+                <p id="xp">0</p>
+            </div>
+            <div class="card stat">
+                <h3>ASSIGNMENTS DONE</h3>
+                <p id="completed">0</p>
+            </div>
+            <div class="card stat">
+                <h3>🔥 STREAK</h3>
+                <p id="streak">0 days</p>
+            </div>
+        </section>
+        
+        <section class="card daily-progress">
+            <div class="daily-progress-heading">
+                <div>
+                    <h2>📈 Daily Progress</h2>
+                    <p>Make today count.</p>
+                </div>
+                <span class="today-badge">TODAY</span>
+            </div>
+
+            <div class="daily-progress-grid">
+                <div class="daily-stat">
+                    <span>📚</span>
+                    <h3 id="daily-assignments">0</h3>
+                    <p>Assignments Done</p>
+                </div>
+
+                <div class="daily-stat">
+                    <span>⏱</span>
+                    <h3 id="daily-minutes">0 min</h3>
+                    <p>Study Time</p>
+                </div>
+
+                <div class="daily-stat">
+                    <span>⚡</span>
+                    <h3 id="daily-xp">0</h3>
+                    <p>XP Earned</p>
+                </div>
+            </div>
+
+            <div class="daily-goal">
+                <div class="daily-goal-heading">
+                    <strong>🎯 Daily Study Goal</strong>
+                    <span id="daily-goal-text">0 / 60 minutes</span>
+                </div>
+
+                <div class="daily-goal-bar">
+                    <div id="daily-goal-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="progress-section">
+            <h2>⭐ Level Progress</h2>
+            <div class="progress">
+                <div id="progress-bar"></div>
+            </div>
+            <p id="progress-text">0 / 100 XP to next level</p>
+        </section>
+
+        <section class="card" id="exams">
+            <h2>📝 Exam Countdown</h2>
+            <label for="exam-name">Exam name</label>
+            <input id="exam-name" placeholder="Biology final">
+            <label for="exam-date">Exam date</label>
+            <input id="exam-date" type="date">
+            <button id="save-exam">Save Exam</button>
+            <h3 id="exam-countdown">No exam added yet.</h3>
+        </section>
+
+        <section class="card upcoming-card">
+            <div class="upcoming-heading">
+                <div>
+                    <h2>📚 Upcoming Assignments</h2>
+                    <p>Your next deadlines at a glance.</p>
+                </div>
+                <a href="#assignments" class="view-all-link">View All →</a>
+            </div>
+
+            <div id="upcoming-assignment-list">
+                Loading assignments...
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ASSIGNMENTS PAGE -->
+    <div class="page-view" id="page-assignments" style="display:none;">
+        <section class="card" id="assignments">
+            <h2>📚 Assignment Tracker</h2>
+
+            <form id="assignment-form">
+                <input id="assignment-name" placeholder="Assignment name" required>
+
+                <select id="assignment-class">
+                    <option>Biology</option>
+                    <option>Math</option>
+                    <option>English</option>
+                    <option>History</option>
+                    <option>Science</option>
+                    <option>Other</option>
+                </select>
+
+                <button type="button" id="addSubjectButton">+ Add Subject</button>
+                <button type="button" id="manageSubjectsButton" onclick="manageSubjects()">
+                    Manage Subjects
+                </button>
+
+                <input id="assignment-date" type="date">
+
+                <label for="assignment-study-date">When will you work on it?</label>
+                <input id="assignment-study-date" type="date">
+
+                <label for="assignment-study-time">What time will you start?</label>
+                <input id="assignment-study-time" type="time">
+
+                <label for="assignment-duration">Estimated time (minutes)</label>
+                <input id="assignment-duration" type="number" min="5" max="300" placeholder="45">
+
+                <button type="submit">Add Assignment</button>
+            </form>
+
+            <div class="assignment-tabs">
+                <button type="button" id="todoTab" class="active">To-Do</button>
+                <button type="button" id="completedTab">Completed</button>
+            </div>
+
+            <div id="assignment-list"></div>
+
+            <div class="today-schedule">
+                <h2>Today's Schedule</h2>
+                <div id="today-schedule-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CALENDAR PAGE -->
+    <div class="page-view" id="page-calendar" style="display:none;">
+        <section class="card" id="calendar-section">
+            <h2>📅 Calendar</h2>
+
+            <div class="calendar-heading">
+                <button id="prev-month">←</button>
+                <h3 id="month-label"></h3>
+                <button id="next-month">→</button>
+            </div>
+
+            <div class="calendar" id="calendar"></div>
+            <p class="hint">Your assignment due dates appear on the calendar.</p>
+        </section>
+    </div>
+
+    <!-- GRADES PAGE -->
+    <div class="page-view" id="page-grades" style="display:none;">
+        <section class="card" id="grades">
+            <h2>🎓 Grade Tracker</h2>
+
+            <form id="grade-form">
+                <input id="grade-class" placeholder="Class name" required>
+                <input id="grade-score" type="number" min="0" max="100"
+                    placeholder="Grade %" required>
+                <button type="submit">Add Grade</button>
+            </form>
+
+            <div id="grade-list"></div>
+            <p class="average">Overall average: <strong id="grade-average">--</strong></p>
+        </section>
+    </div>
+
+    <!-- ACHIEVEMENTS PAGE -->
+    <div class="page-view" id="page-achievements" style="display:none;">
+        <section class="card" id="achievements-section">
+            <h2>🏆 Achievements</h2>
+            <div id="achievements"></div>
+        </section>
+    </div>
+
+<!-- SETTINGS PAGE -->
+<div class="page-view" id="page-settings" style="display:none;">
+    <h2 class="page-title">⚙️ Customize StudyQuest</h2>
+    <p class="page-subtitle">Make your StudyQuest yours.</p>
+
+    <section class="card">
+        <h2>🎨 Choose Your Theme</h2>
+        <p>Select your favorite color scheme.</p>
+
+        <div class="theme-options">
+            <button class="theme-option" data-theme="blue">🔵 Blue</button>
+            <button class="theme-option" data-theme="purple">🟣 Purple</button>
+            <button class="theme-option" data-theme="green">🟢 Green</button>
+            <button class="theme-option" data-theme="red">🔴 Red</button>
+            <button class="theme-option" data-theme="pink">🩷 Pink</button>
+            <button class="theme-option" data-theme="orange">🟠 Orange</button>
+            <button class="theme-option" data-theme="gray">⚪ Grayscale</button>
+        </div>
+
+        <p id="theme-status">Choose a theme to get started!</p>
+    </section>
+</div>
+
+</main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

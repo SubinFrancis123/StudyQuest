@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyQuest - Focus Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>⏱ FOCUS ROOM</h1>
+        <p>Choose your study session.</p>
+    </header>
+
+    <main class="focus-room">
+        <section class="card">
+            <h2>Choose Duration</h2>
+
+            <div class="duration-options">
+                <button class="duration" data-minutes="5">5 min</button>
+                <button class="duration" data-minutes="15">15 min</button>
+                <button class="duration selected" data-minutes="25">25 min</button>
+                <button class="duration" data-minutes="45">45 min</button>
+                <button class="duration" data-minutes="60">60 min</button>
+            </div>
+
+            <div class="custom-time">
+                <label>Custom duration</label>
+
+                <div class="custom-duration">
+                    <input id="custom-hours" type="number" min="0" max="3" placeholder="Hours">
+
+                    <input id="custom-minutes" type="number" min="0" max="59" placeholder="Minutes">
+                </div>
+
+                <button id="custom-button">Set Custom Time</button>
+            </div>
+
+            <div id="timer">25:00</div>
+            <p id="timer-status">Ready to focus?</p>
+
+            <div class="timer-buttons">
+                <button id="start-timer">Start</button>
+                <button id="pause-timer">Pause</button>
+                <button id="reset-timer">Reset</button>
+            </div>
+
+            <p id="xp-preview">Complete this session to earn 25 XP.</p>
+        </section>
+
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </main>
+
+    <script>
+        document.body.setAttribute(
+            "data-theme",
+            localStorage.getItem("studyquest-theme") || "blue"
+        );
+    </script>
+    <script src="timer.js"></script>
+</body>
+</html>
